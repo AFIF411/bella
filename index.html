@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>هدية حب لكِ</title>
+
+    <!-- Polices arabes (facultatif, Internet requis) -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        :root{
+            --bg1:#130f40; --bg2:#120c2a; --pink:#ff4d6d; --rose:#ffa6c9;
+            --gold:#ffd166; --white:#fff; --card:rgba(255,255,255,.18); --shadow:0 20px 60px rgba(0,0,0,.35);
+        }
+        *{box-sizing:border-box}
+        html,body{height:100%}
+        body{
+            margin:0;
+            font-family:"Cairo","Amiri",system-ui,-apple-system,Segoe UI,Roboto,"Noto Naskh Arabic",sans-serif;
+            color:var(--white);
+            background:
+                    radial-gradient(1200px 800px at 80% -20%, #3a0ca3 0%, transparent 60%),
+                    radial-gradient(900px 700px at -10% 110%, #ff006e33 0%, transparent 55%),
+                    linear-gradient(160deg,var(--bg1),var(--bg2));
+            overflow-x:hidden;
+        }
+
+        /* Étoiles */
+        .stars, .stars:before, .stars:after{
+            content:""; position:fixed; inset:0; pointer-events:none;
+            background:
+                    radial-gradient(2px 2px at 10% 20%, #ffffffa8 99%, transparent 100%),
+                    radial-gradient(2px 2px at 30% 80%, #ffffffa8 99%, transparent 100%),
+                    radial-gradient(2px 2px at 70% 30%, #ffffffa8 99%, transparent 100%),
+                    radial-gradient(2px 2px at 90% 60%, #ffffffa8 99%, transparent 100%),
+                    radial-gradient(2px 2px at 40% 50%, #ffffffa8 99%, transparent 100%);
+            opacity:.25; animation: twinkle 8s linear infinite;
+        }
+        .stars:before{animation-duration:11s; opacity:.18}
+        .stars:after{animation-duration:14s; opacity:.12}
+        @keyframes twinkle{0%,100%{filter:brightness(.9)}50%{filter:brightness(1.3)}}
+
+        header{
+            min-height:85dvh; display:grid; place-items:center; text-align:center;
+            padding:2rem; position:relative; isolation:isolate;
+        }
+        .hero-card{
+            backdrop-filter: blur(10px);
+            background:var(--card);
+            border:1px solid rgba(255,255,255,.22);
+            border-radius:22px; box-shadow:var(--shadow);
+            padding:2.2rem 1.6rem; max-width:840px; width:min(92vw,900px);
+        }
+        h1{
+            margin:0 0 .6rem; font-weight:900; line-height:1.25;
+            font-size: clamp(1.8rem, 4vw + .6rem, 3rem);
+            background:linear-gradient(90deg,#ffd6e0,#fff,#ffe4f0);
+            -webkit-background-clip:text;background-clip:text; color:transparent;
+            text-shadow:0 2px 22px rgba(255,160,200,.15);
+        }
+        .typed{
+            font-size:clamp(1.05rem, 1.2rem + .6vw, 1.45rem);
+            line-height:1.9; min-height:5.5em; white-space:pre-wrap;  /* affiche \n */
+        }
+
+        .cta{margin-top:1.4rem; display:flex; gap:.8rem; justify-content:center; flex-wrap:wrap}
+        button{
+            cursor:pointer; font:inherit; border:none; padding:.9rem 1.3rem; border-radius:14px;
+            background:linear-gradient(135deg,#ff4d6d,#ff85a1); color:var(--white);
+            box-shadow:0 12px 28px rgba(255,77,109,.35), inset 0 1px 0 rgba(255,255,255,.25);
+            transition:transform .15s ease, filter .2s ease, box-shadow .2s ease;
+        }
+        button:hover{transform:translateY(-2px)} button:active{transform:translateY(1px) scale(.98)}
+        .ghost{background:transparent; border:1px solid #ffffff4a; box-shadow:none}
+
+        /* Cœurs */
+        .hearts{position:fixed; inset:0; pointer-events:none; z-index:0}
+        .heart{
+            position:absolute; bottom:-40px; font-size:18px; color:var(--rose);
+            animation: rise var(--t,9s) linear forwards; filter: drop-shadow(0 4px 10px rgba(255,80,120,.35)); opacity:.95;
+        }
+        @keyframes rise{0%{transform:translateY(0) translateX(0) scale(var(--s,1))}
+            100%{transform:translateY(-110vh) translateX(var(--x,0)) scale(calc(var(--s,1)*1.15)); opacity:0}}
+
+        /* Sections */
+        section{padding:3rem 1.2rem; display:grid; place-items:center}
+        .grid{width:min(1000px,95vw); display:grid; gap:1rem; grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+        .card{background:var(--card); border:1px solid rgba(255,255,255,.16); border-radius:18px; padding:1.1rem 1rem; box-shadow:var(--shadow); min-height:150px}
+        .card h3{margin:.2rem 0 .6rem; font-size:1.05rem}
+        .reason{font-size:1.05rem; line-height:1.9}
+
+        /* Vœux vers السماء */
+        .wish{display:flex; gap:.6rem; width:min(760px,95vw); margin-top:1rem}
+        .wish input{
+            flex:1; padding:.9rem 1rem; border-radius:12px; border:1px solid #ffffff3a;
+            background:rgba(255,255,255,.06); color:#fff; outline:none;
+        }
+
+        /* Overlay / Cadeau */
+        .overlay{position:fixed; inset:0; display:none; place-items:center; z-index:50;
+            background:linear-gradient(180deg, rgba(0,0,0,.5), rgba(0,0,0,.75)); padding:2rem}
+        .overlay.show{display:grid}
+        .present-wrap{display:grid; place-items:center; gap:1.4rem; width:min(95vw,720px); text-align:center}
+        .present{position:relative; width:300px; height:220px; transform-style:preserve-3d; transition:transform .9s cubic-bezier(.2,.8,.2,1.1); cursor:pointer}
+        .box,.lid{position:absolute; inset:0; border-radius:14px}
+        .box{background:repeating-linear-gradient(90deg,#ff4d6d 0 18px,#ffb3c1 18px 36px); box-shadow:0 30px 70px rgba(0,0,0,.45)}
+        .lid{height:70px; transform-origin:top; background:linear-gradient(#ffd166,#ffb703); top:-30px; border-bottom:6px solid #d69c00aa; box-shadow:0 18px 40px rgba(0,0,0,.35)}
+        .ribbon{position:absolute; inset:0; background:linear-gradient(90deg,transparent 46%, #b5179e 46% 54%, transparent 54%), linear-gradient(0deg,transparent 46%, #b5179e 46% 54%, transparent 54%); border-radius:14px; mix-blend-mode:multiply}
+        .present.open{transform:translateY(-6px) rotateX(15deg)}
+        .present.open .lid{transform:rotateX(-120deg) translateY(-10px)}
+        .inside{position:absolute; inset:16px 14px; display:grid; place-items:center; perspective:800px; transform:translateZ(30px)}
+
+        /* Enveloppe + Lettre */
+        .envelope{width:260px; height:170px; position:relative; transform:scale(.0) translateY(20px); transition:transform .7s ease .1s}
+        .present.open .envelope{transform:scale(1)}
+        .env-body{position:absolute; inset:0; background:#fff; border-radius:10px; box-shadow:var(--shadow); overflow:hidden}
+        .env-body:before, .env-body:after{
+            content:""; position:absolute; inset:auto; bottom:0; width:0; height:0;
+            border-left:130px solid transparent; border-right:130px solid transparent; border-top:90px solid #ffe5ec;
+            left:0; right:0; margin:auto; transform:translateY(0);
+        }
+        .flap{
+            position:absolute; left:0; right:0; margin:auto; top:0; width:0; height:0;
+            border-left:130px solid transparent; border-right:130px solid transparent; border-bottom:95px solid #ffd6e0;
+            transform-origin:top; transition:transform .6s ease;
+        }
+        .letter{
+            position:absolute; left:14px; right:14px; top:40px; bottom:14px;
+            background:#fff; border-radius:10px; padding:12px 14px; color:#333; overflow:auto; /* ← affichage complet */
+            transform:translateY(60%) rotateX(30deg); transition:transform .7s cubic-bezier(.2,.9,.2,1);
+        }
+        .envelope.open .flap{transform:rotateX(-180deg)}
+        .envelope.open .letter{transform:translateY(0) rotateX(0)}
+
+        /* Agrandir الرسالة تلقائيًا عند الفتح لقراءتها كاملة */
+        .envelope.open .letter{
+            position: fixed; inset: 8vh 5vw; max-height: 84vh;
+            transform: none !important; z-index: 999; padding: 16px 20px;
+            border-radius:16px; box-shadow:0 30px 60px rgba(0,0,0,.4);
+        }
+        .letter h4{margin:0 0 .4rem; color:#b5179e}
+        .letter p{margin:.4rem 0; line-height:1.9}
+        .xclose{
+            position:absolute; top:10px; left:12px; border:0; padding:6px 10px; border-radius:10px;
+            background:#e76f51; color:#fff; font-weight:700; cursor:pointer;
+        }
+
+        /* Confettis */
+        .confetti{position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:60}
+        .piece{position:absolute; width:10px; height:14px; opacity:.9; top:50%; left:50%;
+            transform:translate(-50%,-50%) rotate(0deg); animation: burst 1.2s ease-out forwards}
+        @keyframes burst{0%{transform:translate(-50%,-50%) rotate(0) scale(1)}
+            100%{transform:translate(var(--tx), var(--ty)) rotate(var(--r)) scale(1.1); opacity:0}}
+
+        /* Notes qui montent للسماء */
+        .skyNote{position:fixed; color:#fff; font-size:.95rem; white-space:nowrap; text-shadow:0 2px 8px rgba(0,0,0,.35);
+            left:var(--l); top:100%; animation: floatUp 9s linear forwards; pointer-events:none; z-index:10}
+        @keyframes floatUp{0%{transform:translateY(0); opacity:.95}100%{transform:translateY(-120vh); opacity:0}}
+
+        footer{padding:2rem 1rem 3rem; text-align:center; opacity:.85; font-size:.95rem}
+
+        @media (prefers-reduced-motion: reduce){
+            *{animation-duration:.01ms !important; animation-iteration-count:1 !important; transition:none !important}
+            .heart, .skyNote{display:none}
+        }
+    </style>
+</head>
+<body>
+
+<div class="stars" aria-hidden="true"></div>
+<div class="hearts" aria-hidden="true"></div>
+
+<header>
+    <div class="hero-card" role="banner" aria-live="polite">
+        <h1 id="title">إليكِ يا <span id="her-name">حبيبتي</span> 🌙</h1>
+        <div class="typed" id="typed"></div>
+        <div class="cta">
+            <button id="openGift" aria-label="افتحي هديتكِ">🎁 افتحي هديتكِ</button>
+            <button id="toggleMusic" class="ghost" aria-label="تشغيل/إيقاف الموسيقى">🔊 تشغيل اللحن</button>
+        </div>
+        <audio id="bgm" preload="auto">
+            <!-- ضع ملف MP3 بجانب هذا الملف ثم أزل التعليق عن السطر التالي -->
+             <source src="ton_morceau.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+</header>
+
+<!-- أسباب الحب -->
+<section aria-labelledby="reasons-title">
+    <h2 id="reasons-title" style="margin:0 0 1rem;opacity:.92">لماذا أحبكِ؟</h2>
+    <div class="grid">
+        <article class="card"><h3>١</h3><p class="reason">لأن ابتسامتكِ تُنير يومي كله.</p></article>
+        <article class="card"><h3>٢</h3><p class="reason">لأن قلبكِ أصدق مكان عرفته روحي.</p></article>
+        <article class="card"><h3>٣</h3><p class="reason">لأن وجودكِ يجعل العالم ألطف وأجمل.</p></article>
+        <article class="card"><h3>٤</h3><p class="reason">لأنني معكِ أكون أنا، بلا خوف ولا أقنعة.</p></article>
+        <article class="card"><h3>٥</h3><p class="reason">لأن حلمي يصبح ممكناً عندما تمسكين بيدي.</p></article>
+        <article class="card"><h3>٦</h3><p class="reason">لأن حبكِ هو بيتي الدافئ إلى الأبد.</p></article>
+    </div>
+
+    <!-- ذكريات / صور -->
+    <div class="grid" style="margin-top:1rem">
+        <article class="card">
+            <h3>ذكرياتنا</h3>
+        </article>
+        <article class="card">
+            <h3>أول موعد</h3>
+            <p class="reason">ذلك اليوم الذي أصبح كل شيء بعده أجمل.</p>
+        </article>
+        <article class="card">
+            <h3>وعد</h3>
+            <p class="reason">سأبقى معكِ حتى آخر العمر — قلباً بقلب. 💞</p>
+        </article>
+    </div>
+
+    <!-- أمنية تطير للسماء -->
+    <div class="wish" aria-label="اكتبي أمنية لتُحلّق إلى السماء">
+        <input id="wishInput" placeholder="اكتبي أمنية صغيرة، وسأطلقها إلى السماء ✨" />
+        <button id="wishBtn">أطلقيها 🌟</button>
+    </div>
+</section>
+
+<footer>
+    <div>صُنِعَ بكل الحب من أجلكِ. إذا فتحْتِ القلب، ستجدين اسمي مكتوبًا داخله دائمًا. ♡</div>
+</footer>
+
+<!-- نافذة الهدية -->
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="gift-title">
+    <div class="present-wrap">
+        <h3 id="gift-title" style="margin:0;opacity:.9">اضغطي على الهدية لِتُفتَح 🎀</h3>
+        <div class="present" id="present" title="اضغطي لفتح الهدية">
+            <div class="box"></div>
+            <div class="lid"></div>
+            <div class="ribbon"></div>
+            <div class="inside">
+                <!-- الظرف -->
+                <div class="envelope" id="envelope" title="افتحي الرسالة">
+                    <div class="env-body"></div>
+                    <div class="flap"></div>
+                    <div class="letter">
+                        <button id="xClose" class="xclose" aria-label="إغلاق">✕</button>
+                        <h4>رسالة حب</h4>
+                        <p id="letter-text">
+                            يا روح قلبي،<br>
+                            أردتُ أن أخبركِ بشيئٍ بسيط: أنا معكِ اليوم وغدًا وإلى الأبد. كل خطوة، كل حلم، كل ضحكة — أنا لكِ ومعكِ دائمًا.<br><br>
+                            أعاهدكِ أن أبقى السند والقلب والبيت. إذا ضاقت بكِ الدنيا، فصدري لكِ وطن، وإذا فرحتِ كان فرحي ضعف فرحكِ. أحبكِ أكثر مما تقول الكلمات، وأكثر مما يصفه الشعر. 💌
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <button class="ghost" id="closeGift" aria-label="إغلاق الهدية">إغلاق</button>
+    </div>
+    <div class="confetti" id="confetti" aria-hidden="true"></div>
+</div>
+
+<script>
+    /*************** 1) تخصيص سريع ***************/
+        // ضع اسمها هنا:
+    const HER_NAME  = "حبيبتي";
+    // النص الذي يُكتب حرفًا حرفًا (استخدم \n لسطر جديد)
+    const VOW_MAIN  = [
+        "يا روح قلبي،",
+        "أردتُ أن أخبركِ بشيئًا بسيطًا: أنا معكِ اليوم وغدًا وإلى الأبد.",
+        "كل خطوة، كل حلم، كل ضحكة — أنا لكِ ومعكِ دائمًا.",
+        "أحبكِ أكثر مما تقول الكلمات. 💖"
+    ].join("\n"); // انتبه: \n وليس \\n
+
+    /*************** 2) كتابة حرفًا حرفًا (آمنة مع الإيموجي) ***************/
+    const typedEl = document.getElementById("typed");
+    document.getElementById("her-name").textContent = HER_NAME;
+
+    function typeWriter(element, text, speed=55){
+        element.textContent = "";
+        const chars = Array.from(text); // يدعم الإيموجي والـ RTL
+        let i = 0;
+        const timer = setInterval(()=>{
+            element.textContent += chars[i] ?? "";
+            i++;
+            if(i >= chars.length){ clearInterval(timer); }
+        }, speed);
+    }
+    window.addEventListener("DOMContentLoaded", ()=>{
+        typeWriter(typedEl, VOW_MAIN, 55);
+        startFloatingHearts();
+    });
+
+    /*************** 3) قلوب عائمة ***************/
+    const heartsBox = document.querySelector(".hearts");
+    const heartChars = ["❤","🩷","💗","💖","💞","💓"];
+    function spawnHeart(){
+        const h = document.createElement("span");
+        h.className = "heart";
+        h.textContent = heartChars[Math.floor(Math.random()*heartChars.length)];
+        const x = Math.random() * 100; // vw
+        const drift = (Math.random()*60 - 30) + "vw";
+        h.style.left = x + "vw";
+        h.style.setProperty("--x", drift);
+        h.style.setProperty("--s", (0.8 + Math.random()*0.7).toFixed(2));
+        h.style.setProperty("--t", (8 + Math.random()*6).toFixed(2) + "s");
+        heartsBox.appendChild(h);
+        setTimeout(()=>h.remove(), 14000);
+    }
+    let heartTimer;
+    function startFloatingHearts(){ heartTimer = setInterval(spawnHeart, 700); }
+    function stopFloatingHearts(){ clearInterval(heartTimer); }
+    document.addEventListener("pointermove", (e)=>{
+        const h = document.createElement("span");
+        h.className="heart"; h.textContent="❤";
+        h.style.left = (e.clientX - 6) + "px";
+        h.style.bottom = (window.innerHeight - e.clientY - 6) + "px";
+        h.style.setProperty("--x","0px"); h.style.setProperty("--t","1.6s"); h.style.setProperty("--s",".8");
+        heartsBox.appendChild(h); setTimeout(()=>h.remove(), 1800);
+    });
+
+    /*************** 4) موسيقى ***************/
+    const audio = document.getElementById("bgm");
+    const toggleMusicBtn = document.getElementById("toggleMusic");
+    let musicOn = false;
+    toggleMusicBtn.addEventListener("click", async ()=>{
+        if(!audio.querySelector("source")){
+            alert("أضِف ملف موسيقى (MP3) ثم أعد فتح الصفحة.");
+            return;
+        }
+        if(!musicOn){ try{ await audio.play(); }catch{} toggleMusicBtn.textContent="⏸️ إيقاف اللحن"; }
+        else { audio.pause(); toggleMusicBtn.textContent="🔊 تشغيل اللحن"; }
+        musicOn = !musicOn;
+    });
+
+    /*************** 5) هدية + ظرف + كونفيتي ***************/
+    const overlay = document.getElementById("overlay");
+    const openGift = document.getElementById("openGift");
+    const closeGift = document.getElementById("closeGift");
+    const present = document.getElementById("present");
+    const envelope = document.getElementById("envelope");
+    const confettiBox = document.getElementById("confetti");
+    const xClose = document.getElementById("xClose");
+
+    openGift.addEventListener("click", ()=>{
+        overlay.classList.add("show");
+        setTimeout(()=>present.classList.add("open"), 350);
+    });
+    closeGift.addEventListener("click", closeAll);
+    xClose.addEventListener("click", closeAll);
+
+    present.addEventListener("click", ()=>{
+        present.classList.add("open");
+        burstConfetti(140);
+    });
+    envelope.addEventListener("click", (e)=>{
+        // لا تغلقي عند الضغط داخل الورقة نفسها (حتى تعمل الروابط/النص)
+        if(e.target.closest(".letter")) return;
+        envelope.classList.toggle("open");
+        if(envelope.classList.contains("open")) burstConfetti(90);
+    });
+
+    function closeAll(){
+        overlay.classList.remove("show");
+        present.classList.remove("open");
+        envelope.classList.remove("open");
+        confettiBox.innerHTML = "";
+    }
+
+    function burstConfetti(n=100){
+        for(let i=0;i<n;i++){
+            const p = document.createElement("div");
+            p.className="piece";
+            const hue = Math.floor(Math.random()*360);
+            p.style.background = `hsl(${hue} 90% 60%)`;
+            const tx = (Math.random()*2-1)* (window.innerWidth*0.8) + "px";
+            const ty = (Math.random()*2-1)* (window.innerHeight*0.9) + "px";
+            const r  = (Math.random()*720-360) + "deg";
+            p.style.setProperty("--tx", tx);
+            p.style.setProperty("--ty", ty);
+            p.style.setProperty("--r",  r);
+            confettiBox.appendChild(p);
+            setTimeout(()=>p.remove(), 1300);
+        }
+    }
+
+    /*************** 6) أمنية تطير ***************/
+    const wishInput = document.getElementById("wishInput");
+    const wishBtn = document.getElementById("wishBtn");
+    wishBtn.addEventListener("click", ()=>{
+        const t = (wishInput.value || "").trim();
+        if(!t) return;
+        launchToSky("⭐ " + t + " ⭐");
+        wishInput.value="";
+    });
+    function launchToSky(text){
+        const s = document.createElement("div");
+        s.className="skyNote"; s.textContent = text;
+        s.style.setProperty("--l", Math.round(Math.random()*90+5) + "vw");
+        document.body.appendChild(s);
+        setTimeout(()=>s.remove(), 9500);
+    }
+
+    /*************** 7) إضافة صوركما (اختياري) ***************/
+
+    const gallery = document.querySelectorAll(".grid .card")[0];
+     const img = document.createElement("img");
+    img.src = "photo1.jpg"; img.alt = "أجمل لحظة لنا";
+    img.style.width = "100%"; img.style.borderRadius="12px"; img.style.marginTop = ".6rem";
+    gallery.appendChild(img);
+</script>
+</body>
+</html>
